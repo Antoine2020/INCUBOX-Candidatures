@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="contact.css">
+</head>
+<body>
+
+     <header class="debut">
+            <div>
+                <img src="images/Logo_INCUBOX-removebg-preview.png" width="120" height="100"alt="logo">
+            </div>
+            <nav>
+                <a href="Index.html">Accueil</a>
+                <a href="login.html">inscription</a>
+                <a href="login2.html">Liste</a>
+                <a aria-current="page" href="#">Contact</a>
+
+            </nav>
+            <!-- <div class="compte">
+                <a href="login.html">Connexion</a>                
+            </div> -->
+    </header>
+
+    <div class="contact-container">
+        <h2>Contactez-nous</h2>
+
+        <p>
+            Pour toute information concernant l'inscription des projets,
+            veuillez nous contacter via le formulaire ci-dessous.
+        </p>
+
+        <form onsubmit="envoyerMessage(event)">
+            <input type="text" id="nom" placeholder="Votre nom" required>
+            <input type="email" id="email" placeholder="Votre email" required>
+            <input type="text" id="sujet" placeholder="Sujet" required>
+            <textarea id="message" placeholder="Votre message" required></textarea>
+
+            <button type="submit">Envoyer</button>
+        </form>
+
+        <p id="success" class="success"></p>
+    </div>
+
+    <script src="contact.js"></script>
+    <footer class="contenant">
+            <div class="contenus">
+                    <div class="basse">
+                        <h3>Contact</h3>
+                            <p><i class="fa-solid fa-phone"></i> : (+243) 800000000</p>
+                            <p><i class="fa-solid fa-envelope"></i> : info@Incubox.io</p>
+                            <p><i class="fa-solid fa-location-dot"></i> : Avenue de la Couronne 236B</p>
+                    </div>
+                    <div class="basse" id="Apropos">
+                        <h3>À propos</h3>
+                            <p><a href="#Pageacceuil">Page d'acceuil</a></p>
+                            <p><a href="#Fonctionnalités">Fonctionnalités</a></p>
+                            <p><a href="#Etude de cas">Etude de cas</a></p>
+                            <p><a href="#Apropos">A propos</a></p>
+                            <p><a href="contact.html">Contact</a></p>
+                    </div>
+                       
+                    <div class="basse">
+                        <h3>Aide & Réseaux sociaux</h3>
+                            <p>FAQ</p>
+                            <p><a href="#Ensavoirplus">En savoir plus</a></p>
+                            <section class="ico">
+                                <div ><i class="fa-brands fa-facebook"></i></div>
+                                <div><i class="fa-brands fa-youtube"></i></div>
+                                <div><i class="fa-brands fa-linkedin"></i></div>
+                                <div><i class="fa-brands fa-apple"></i></div>
+                            
+                            </section>
+                    </div>
+                    
+            </div>
+        </footer>
+        <section class="fin">
+           © 2025 INCUBOX. All rights reserved. Developed by GROUPE 2.
+        </section>
+        
+  </body>

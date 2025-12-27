@@ -1,0 +1,767 @@
+/* *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+} */
+
+/*====================
+       BODY
+====================*/
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    background: #f5f5f5;
+
+    background-color: #EEEEEE;
+    overflow-x: hidden;
+}
+
+/*====================
+       HEADER ET NAVIGATION
+====================*/
+header{
+    background: #0046ff;
+    padding: 15px;
+}
+header nav{
+    text-align: center;
+}
+header nav a{
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+    font-weight: bold;
+}
+
+
+#nav nav a{
+    position: relative;
+    justify-content: center;
+}
+#nav a::after{
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0;
+    height: 2px;
+    background-color: orange;
+    transition: width 0.3s ease;
+}
+#nav a:hover::after{
+    width: 100%;
+}
+#nav a[aria-current="page"]::after{
+    width: 100%;
+    background-color: orange;
+    height: 5px;
+}
+
+/*-------------*/
+.debut{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 96%;
+    padding: 1px 10px;
+    background: linear-gradient(to right,#1e90ff, #ff7f00);
+    font-family: Arial, sans-serif;
+    margin: auto;
+    position: sticky;
+    top: 0;
+}
+
+/* Liens du menu */
+.debut a {
+    margin-left: 25px;
+    font-size: 18px;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s ease;
+    font-weight: bold;
+    position: relative;
+}
+
+.debut a:hover {
+    opacity: 0.7;
+}
+
+/* Animation soulignement */
+.debut a::after{
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0;
+    height: 2px;
+    background-color: #ffffff;
+    transition: width 0.3s ease;
+}
+
+.debut a:hover::after{
+    width: 100%;
+}
+
+/* Lien actif */
+.debut a[aria-current="page"]::after{
+    width: 100%;
+    background-color: rgb(255, 255, 255);
+    height: 5px;
+}
+
+/* Bouton connexion */
+.compte{
+    padding-right: 30px;
+}
+
+
+/*====================
+       CONTAINER
+====================*/
+.container{
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 15px;
+}
+
+main{
+    max-width: 600px;
+    margin: 30px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+}
+
+/*====================
+       TITRE
+====================*/
+h1{
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/*====================
+       FORMULAIRE
+====================*/
+.form-container{
+    background: #fff;
+    padding: 25px;
+    max-width: 600px;
+    border-radius: 6px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    /*margin: 40px auto;*/
+}
+.form-container label{
+    text-align: right;
+    font-weight: bold;
+}
+.form-group{
+    display: grid;
+    grid-template-columns: 180px 1fr; /*Label | Champ*/
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    margin-left: 15px;
+    margin-right: 15px;
+}
+.form-group input, 
+.form-group select{
+    padding: 10px;
+    width: 100%;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+input:focus, select:focus{
+    outline: none;
+    border-color: #0046ff;
+}
+
+/*====================
+       ERREURS
+====================*/
+.error{
+    color: red;
+    font-size: 0.85rem;
+}
+
+/*====================
+       BOUTONS
+====================*/
+.btn-primary{
+    width: 100%;
+    padding: 12px;
+    background: #0046ff;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+.btn-primary:hover{
+    background: #0032b3;
+}
+
+
+/*====================
+    IMAGES PREVIEW
+====================*/
+.preview{
+    margin-top: 10px; 
+    text-align: center;
+}
+.preview img{
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #0046ff;
+}
+
+/*====================
+  TABLEAU RESPONSIVE
+====================*/
+.table-responsive{
+    overflow: auto;
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);    
+}
+/* table{
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+} */
+thead{
+    background: #0a4ea3;
+    color: #fff;
+}
+th, td{
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+/* tr:hover{
+    background:#ccc;    
+} */
+td button{
+    padding: 6px 10px;
+    font-size: 13px;
+    margin-right: 4px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+table th,
+table td {
+    border: 1px solid #ddd;   /* contours des cellules */
+    padding: 10px;
+    text-align: left;
+}
+
+tbody tr:nth-child(odd) {
+    background-color:#EEEEEE;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #ffffff;
+}
+
+
+/*====================
+       RECHERCHE
+====================*/
+#searchInput{
+    width: 100%;
+    max-width: 350px;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+/*====================
+     RESPONSIVE
+====================*/
+@media(max-width:600px){
+    main{
+        margin:10px;
+    }
+}
+
+/* ===========================
+   BOUTONS ACTIONS TABLEAU
+=========================== */
+
+td:last-child {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+}
+
+.btn-edit,
+.btn-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    border: none;
+    border-radius: 6px;
+
+    cursor: pointer;
+    font-size: 16px;
+
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* Bouton modifier */
+.btn-edit {
+    background-color: #0d6efd;
+    color: white;
+}
+
+/* Bouton supprimer */
+.btn-delete {
+    background-color: #dc3545;
+    color: white;
+}
+
+/* Effet au survol */
+.btn-edit:hover,
+.btn-delete:hover {
+    transform: scale(1.1);
+    opacity: 0.9;
+}
+
+/* Sécurité : empêche clic sur l’icône */
+.btn-edit i,
+.btn-delete i {
+    pointer-events: none;
+}
+
+
+
+/*=========================
+   SECTION HERO / LISTES
+========================= */
+.listes{
+    justify-content: space-between; /* gauche - centre - droite */
+    display: flex;
+    font-size: 13px;
+    width: 100%;
+    color: #060606;
+    background-color: #EEEEEE;
+    margin: auto;
+    padding-bottom: 10px;
+}
+
+/* Bloc général */
+.bloc{
+    padding-left: 15px;
+    padding-right: 15px;
+    font-size: 20px;
+    line-height: 0.5;
+}
+
+.bloc h3{
+    color: #FF9B00;
+    line-height: 1.6; 
+}
+
+.bloc h2{
+    font-size: 65px;
+    padding-top: 3px;
+    line-height: 0.9; 
+}
+
+.bloc p{
+    font-size: 20px;
+    line-height: 0.9; 
+}
+
+/* Bouton principal */
+.bloc button{
+    padding: 14px 35px;
+    background-color: #1e90ff;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.bloc button a{
+    color:  #ffffff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.bloc button:hover {
+    background: linear-gradient(to right,#1e90ff, #ff7f00);
+    color: #ffffff;
+}
+
+/* Lien contact */
+.cont{
+    padding-left: 20px;
+    text-decoration: none;
+}
+
+.bloc i{
+    padding-left: 40px;
+}
+
+/* =========================
+   SECTION CHIFFRES
+========================= */
+.liste{
+    justify-content: space-between;
+    display: flex;
+    width: 93%;
+    color: #ffffff;
+    background: linear-gradient(to right,#1e90ff, #ff7f00);
+    margin: auto;
+    padding: 30px 30px;
+    align-items: center;
+    margin-top: 20px;
+}
+
+/* Bloc chiffres */
+.blocs{
+    padding-left: 15px;
+    padding-right: 15px;
+    font-size: 20px;
+}
+
+.blocs h2{
+    font-size: 65px;
+    line-height: 0.9;
+}
+
+.blocs p{
+    line-height: 0.9;
+}
+
+/* Bouton chiffres */
+.blocs button{
+    padding: 14px 35px;
+    background-color: #ff7f00;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.blocs  button a{
+    color:  #ffffff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.blocs button:hover {
+    background-color: #ff7f00;
+    color: #ffffff;
+}
+
+/* =========================
+   SECTION EXPERTISE
+========================= */
+.list{
+    justify-content: space-between;
+    display: flex;
+    width: 90%;
+    color: #000000;
+    background-color: #ffffff;
+    padding: 100px 100px;
+    align-items: center;
+    margin: auto;
+}
+
+/* Bloc expertise */
+.blo{
+    padding-left: 5px;
+    padding-right: 10px;
+    font-size: 20px;
+}
+
+.blo h2{
+    font-size: 35px;
+    line-height: 0.9;
+}
+
+.blo p{
+    line-height: 1.2;
+}
+
+/* =========================
+   SECTION TEMOIGNAGE
+========================= */
+.wiki{
+    align-items: center; 
+    background: linear-gradient(to right,#1e90ff, #ff7f00);
+    padding-top: 100px;
+    padding-bottom: 100px;
+    margin: auto;
+    width: 100%;
+    color: #ffffff;
+}
+
+.wiki h2{
+    font-size: 35px;
+    line-height: 0.9;
+    text-align: center;
+}
+
+.wiki p{
+    line-height: 1.2;
+    font-size: 18px;
+    text-align: center;
+    margin: auto;
+    padding-left: 40px;
+    padding-right: 40px;
+}
+
+/* =========================
+   SECTION APPEL À L’ACTION
+========================= */
+.demarre{
+    background-color: #fbfbfb;
+    padding-top: 100px;
+    padding-bottom: 100px;
+    width: 100%;
+    text-align: center;
+}
+
+.demarre h3{
+    font-size: 25px;
+    line-height: 0.9;
+    color: #000000;
+    padding-bottom: 25px;
+}
+
+.demarre button{
+    padding: 14px 35px;
+    background-color: #1e90ff;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.demarre  button a{
+    color:  #ffffff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.demarre button:hover {
+    background: linear-gradient(to right,#1e90ff, #ff7f00);
+    color: #ffffff;
+}
+
+/* =========================
+   FOOTER
+========================= */
+.contenant{
+    background-color: black;
+    padding: 70px 40px;
+    margin: auto;
+    width: 93%;
+    justify-content: center;
+}
+
+.contenus{
+    justify-content: space-between;
+    display: flex;
+    font-size: 15px;
+    width: 100%;
+    align-items: center;
+    color: #ffffff;
+}
+
+.basse{
+    padding: 5px;
+    background-color: black;
+    line-height: 0.5;
+}
+
+.basse h3{
+    font-size: 20px;
+}
+
+.basse p a{
+    text-decoration: none;
+    color: #ffffff;
+}
+
+/* Icônes réseaux sociaux */
+.ico{
+    justify-content: space-between;
+    margin-left: 10px;
+    margin-right: 10px;
+    display: flex;
+    width: 45%;
+    padding-top: 10px;
+    font-size: 20px;
+}
+
+/* Bas de page */
+.fin{
+    text-align: center;
+    background-color:#ffffff;
+    margin: auto;
+    width: 100%;
+    padding:15px 15px;
+}
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+@media (max-width: 1024px) {
+    /* HEADER */
+    .debut {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .debut nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .compte {
+        padding-right: 0;
+    }
+
+    /* HERO / LISTES */
+    .listes,
+    .liste,
+    .list {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 20px;
+    }
+
+    .bloc, .blocs, .blo {
+        padding: 10px 0;
+    }
+
+    .bloc h2, .blocs h2, .blo h2 {
+        font-size: 45px; /* réduis la taille sur tablette */
+    }
+
+    .bloc p, .blocs p, .blo p {
+        font-size: 16px;
+        line-height: 1.3;
+    }
+
+    .bloc button, .blocs button, .demarre button {
+        padding: 12px 25px;
+        font-size: 14px;
+    }
+
+    .wiki h2 {
+        font-size: 30px;
+    }
+
+    .wiki p {
+        padding: 0 20px;
+        font-size: 16px;
+    }
+
+    .demarre h3 {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 768px) {
+    /* HEADER */
+    .debut {
+        flex-direction: column;
+    }
+
+    .debut nav a {
+        margin: 5px 10px;
+        font-size: 16px;
+    }
+
+    /* HERO / LISTES */
+    .listes,
+    .liste,
+    .list {
+        padding: 20px 15px;
+    }
+
+    .bloc h2, .blocs h2, .blo h2 {
+        font-size: 35px;
+    }
+
+    .bloc p, .blocs p, .blo p {
+        font-size: 14px;
+    }
+
+    .bloc button, .blocs button, .demarre button {
+        padding: 10px 20px;
+        font-size: 13px;
+    }
+
+    .wiki h2 {
+        font-size: 28px;
+    }
+
+    .wiki p {
+        padding: 0 15px;
+        font-size: 15px;
+    }
+
+    .demarre h3 {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    /* HEADER */
+    .debut {
+        padding: 5px 10px;
+    }
+
+    .debut nav a {
+        font-size: 14px;
+        margin: 5px 5px;
+    }
+
+    /* HERO / LISTES */
+    .bloc h2, .blocs h2, .blo h2 {
+        font-size: 28px;
+    }
+
+    .bloc p, .blocs p, .blo p {
+        font-size: 13px;
+    }
+
+    .bloc button, .blocs button, .demarre button {
+        padding: 8px 15px;
+        font-size: 12px;
+    }
+
+    .wiki h2 {
+        font-size: 25px;
+    }
+
+    .wiki p {
+        font-size: 14px;
+        padding: 0 10px;
+    }
+
+    .demarre h3 {
+        font-size: 18px;
+    }
+
+    .list {
+        padding: 20px 10px;
+    }
+}

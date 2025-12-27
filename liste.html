@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liste des candidatures | INCUBOX</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+      href="https://use.fontawesome.com/releases/v6.5.1/css/all.css">
+
+</head>
+<body>
+
+    <!--Script de sécurité-->
+    <script>
+        if(localStorage.getItem("auht2") !=="true"){
+            window.location.href="login2.html";
+        }
+
+    </script>
+
+    <header class="debut">
+            <div>
+                <img src="images/Logo_INCUBOX-removebg-preview.png" width="120" height="100"alt="logo">
+            </div>
+            <nav>
+                <a href="Index.html">Accueil</a>
+                <a href="login.html">inscription</a>
+                <a aria-current="page" href="#">Liste</a>
+                <a href="contact.html">Contact</a>
+
+            </nav>
+            <!-- <div class="compte">
+                <a href="login.html">Connexion</a>                
+            </div> -->
+    </header>
+    
+    <main class="container">
+        <h1>Liste des candidatures | INCUBOX</h1>
+
+        <input type="text" id="searchInput" placeholder="Rechercher par nom ou projet">
+        <button onclick="exportExcel()">Exporter Excel</button>
+
+        <div class="table-responsive">
+            <table id="tableCandidature">
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Post-nom</th>
+                        <th>Prénom</th>
+                        <th>Genre</th>
+                        <th>Etat civil</th>
+                        <th>Nationalité actuelle</th>
+                        <th>Date de naissance</th>
+                        <th>Lieu de naissance</th>
+                        <th>Photo profile</th>
+                        <th>Tyoe pièce d'identité</th>
+                        <th>Numéro pièce d'identité</th>
+                        <th>Photo pièce d'identité</th>
+                        <th>Adresse email</th>
+                        <th>Numéro de téléphone</th>
+                        <th>Numéro de téléphone sécondaire</th>
+                        <th>Adresse phusique</th>
+                        <th>Province de résidence</th>
+                        <th>ville/Territoire</th>
+                        <th>Nom du projet</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>            
+        </div>
+
+        <div class="pagination">
+                <button onclick="prevPage()">◀ Précédent</button>
+                <span id="pageInfo"></span>
+                <button onclick="nextPage()">Suivant ▶</button>            
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+    <script src="liste.js"></script>
+</body>
+</html>

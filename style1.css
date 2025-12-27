@@ -1,0 +1,245 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+}
+.debut{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 96%;
+    padding: 1px 10px;
+    background: linear-gradient(to right,#1e90ff, #ff7f00);
+    font-family: Arial, sans-serif;
+    margin: auto;
+    position: sticky;
+    top: 0;
+}
+/* Liens du menu */
+.debut a {
+    justify-content: center;
+    text-align: center;
+    margin-left: 25px;
+    font-size: 18px;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s ease;
+    font-weight: bold;
+    position: relative;
+}
+.debut a:hover {
+    opacity: 0.7;
+}
+.debut a::after{
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0;
+    height: 2px;
+    background-color: #ffffff;
+    transition: width 0.3s ease;
+}
+.debut a:hover::after{
+    width: 100%;
+}
+.debut a[aria-current="page"]::after{
+    width: 100%;
+    background-color: rgb(255, 255, 255);
+    height: 5px;
+}
+
+.compte{
+    padding-right: 30px;
+}
+
+.login-container {
+    width: 300px;
+    margin: 100px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow:5px 5px 3px  #007bff;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+button {
+    width: 95%;
+    padding: 10px;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: linear-gradient(to right,#1e90ff, #ff7f00);
+}
+
+.error {
+    color: red;
+}
+
+.contenant{
+    background-color: black;
+    padding: 70px 40px;
+    margin: auto;
+    width: 93%;
+    
+    justify-content: center;
+}
+.contenus{
+    justify-content: space-between; /* gauche - centre - droite */
+    display: flex;
+    font-size: 15px;
+    width: 100%;
+    align-items: center;
+    color: #ffffff;
+}
+.basse{
+    padding: 5px 5px;
+    padding-left: 5px;
+    padding-right: 5px;
+    background-color: black;
+    line-height: 0.5;
+}
+.basse h3{
+    font-size: 20px;
+}
+.basse p a{
+    text-decoration: none;
+    color: #ffffff;
+}
+.ico{
+    justify-content: space-between;
+    margin-left: 10px;
+    margin-right: 10px;
+    display: flex;
+    width: 45%;
+    padding-top: 10px;
+    font-size: 20px;
+}
+.fin{
+    text-align: center;
+    background-color:#ffffff;
+    margin: auto;
+    width: 100%;
+    padding:15px 15px;
+}
+/* =========================
+   RESPONSIVE DESIGN
+   LOGIN / CONTACT / INSCRIPTION
+========================= */
+
+/* Breakpoint tablette large */
+@media (max-width: 1024px) {
+    /* HEADER */
+    .debut {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .debut nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .compte {
+        padding-right: 0;
+    }
+
+    /* FORMULAIRE / CONTENEUR PRINCIPAL */
+    .login-container,
+    .contact-container,
+    .form-container {
+        width: 90%;
+        padding: 25px;
+    }
+
+    input,
+    textarea,
+    button {
+        font-size: 14px;
+        padding: 12px;
+    }
+
+    h2 {
+        font-size: 28px;
+    }
+
+    p {
+        font-size: 14px;
+    }
+}
+
+/* Breakpoint tablettes normales */
+@media (max-width: 768px) {
+    .debut {
+        padding: 5px 10px;
+    }
+
+    .login-container,
+    .contact-container,
+    .form-container {
+        width: 95%;
+        padding: 20px;
+    }
+
+    input,
+    textarea,
+    button {
+        font-size: 13px;
+        padding: 10px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    p {
+        font-size: 13px;
+    }
+}
+
+/* Breakpoint smartphone */
+@media (max-width: 480px) {
+    .debut nav a {
+        font-size: 14px;
+        margin: 5px;
+    }
+
+    .login-container,
+    .contact-container,
+    .form-container {
+        width: 100%;
+        padding: 15px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    p {
+        font-size: 12px;
+    }
+
+    input,
+    textarea,
+    button {
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    button {
+        width: 100%;
+    }
+}

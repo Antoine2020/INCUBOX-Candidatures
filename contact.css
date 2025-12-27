@@ -1,0 +1,342 @@
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+/* ================= BODY ================= */
+body {
+    background-color: #f4f6f9;
+    color: #000000;
+}
+
+/* ================= HEADER ================= */
+.debut {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 96%;
+    padding: 5px 15px;
+    background: linear-gradient(to right, #1e90ff, #ff7f00);
+    margin: auto;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Liens du menu */
+.debut a {
+    margin-left: 25px;
+    font-size: 18px;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    position: relative;
+    transition: 0.3s ease;
+}
+
+.debut a:hover {
+    opacity: 0.8;
+}
+
+.debut a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background-color: #ffffff;
+    transition: width 0.3s ease;
+}
+
+.debut a:hover::after,
+.debut a[aria-current="page"]::after {
+    width: 100%;
+}
+
+.debut a[aria-current="page"]::after {
+    height: 4px;
+}
+
+.compte {
+    padding-right: 20px;
+}
+
+/* ================= CONTACT ================= */
+.contact-container {
+    max-width: 420px;
+    margin: 70px auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow:5px 5px 3px  #007bff;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+.contact-container h2 {
+    text-align: center;
+    margin-bottom: 15px;
+    color: #1e3c72;
+}
+
+.contact-container p {
+    text-align: center;
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+/* INPUTS & TEXTAREA */
+input,
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #1e3c72;
+    outline: none;
+    box-shadow: 0 0 6px rgba(30, 60, 114, 0.4);
+}
+
+textarea {
+    resize: none;
+    height: 110px;
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+    background: linear-gradient(to right,#1e90ff, #ff7f00);
+}
+
+/* MESSAGES */
+.success {
+    color: #2e7d32;
+    text-align: center;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.error {
+    color: #d32f2f;
+    text-align: center;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+/* ================= FOOTER ================= */
+.contenant {
+    background-color: black;
+    padding: 70px 40px;
+    width: 100%;
+}
+
+.contenus {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    color: #ffffff;
+}
+
+.basse {
+    background-color: black;
+    width: 30%;
+    min-width: 220px;
+    line-height: 1.6;
+}
+
+.basse h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.basse p,
+.basse a {
+    font-size: 14px;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.basse a:hover {
+    text-decoration: underline;
+}
+
+/* ICONES */
+.ico {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+    font-size: 20px;
+}
+
+/* FOOTER BAS */
+.fin {
+    text-align: center;
+    background-color: #ffffff;
+    padding: 15px;
+    font-size: 13px;
+}
+
+/* ================= ANIMATION ================= */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+    .debut {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .contenus {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .basse {
+        width: 100%;
+    }
+}
+/* =========================
+   RESPONSIVE DESIGN
+   LOGIN / CONTACT / INSCRIPTION
+========================= */
+
+/* Breakpoint tablette large */
+@media (max-width: 1024px) {
+    /* HEADER */
+    .debut {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .debut nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .compte {
+        padding-right: 0;
+    }
+
+    /* FORMULAIRE / CONTENEUR PRINCIPAL */
+    .login-container,
+    .contact-container,
+    .form-container {
+        width: 90%;
+        padding: 25px;
+    }
+
+    input,
+    textarea,
+    button {
+        font-size: 14px;
+        padding: 12px;
+    }
+
+    h2 {
+        font-size: 28px;
+    }
+
+    p {
+        font-size: 14px;
+    }
+}
+
+/* Breakpoint tablettes normales */
+@media (max-width: 768px) {
+    .debut {
+        padding: 5px 10px;
+    }
+
+    .login-container,
+    .contact-container,
+    .form-container {
+        width: 95%;
+        padding: 20px;
+    }
+
+    input,
+    textarea,
+    button {
+        font-size: 13px;
+        padding: 10px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    p {
+        font-size: 13px;
+    }
+}
+
+/* Breakpoint smartphone */
+@media (max-width: 480px) {
+    .debut nav a {
+        font-size: 14px;
+        margin: 5px;
+    }
+
+    .login-container,
+    .contact-container,
+    .form-container {
+        width: 100%;
+        padding: 15px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    p {
+        font-size: 12px;
+    }
+
+    input,
+    textarea,
+    button {
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    button {
+        width: 100%;
+    }
+}

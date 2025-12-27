@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portail des Incubés INCUBOX</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!--Script de sécurité-->
+    <script>
+        if(localStorage.getItem("auth") !=="true"){
+            window.location.href="login.html";
+        }
+
+    </script>
+
+    <header class="debut">
+            <div>
+                <img src="images/Logo_INCUBOX-removebg-preview.png" width="120" height="100"alt="logo">
+            </div>
+            <nav>
+                <a href="Index.html">Accueil</a>
+                <a aria-current="page" href="#">inscription</a>
+                <a href="login2.html">Liste</a>
+                <a href="contact.html">Contact</a>
+
+            </nav>
+            
+            <!-- <div class="compte">
+                <a href="login.html">Connexion</a>                
+            </div> -->
+
+    </header>
+    
+    <main id="content">
+        <h1>Formulaire d'inscription</h1>
+
+        <form class="form-container" id="formInscription" novalidate>
+            <div class="form-group">
+                <label for="nom">Nom *</label>
+                <input type="text" id="nom">
+                <small class="error" id="err-nom"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="postnom">Post-Nom</label>
+                <input type="text" id="postnom">
+                <small class="error" id="err-postnom"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="Prenom">Prénom</label>
+                <input type="text" id="prenom">
+                <small class="error" id="err-prenom"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="Genre">Genre *</label>
+                <select id="genre">
+                    <option value="">-- Sélectionnez --</option>
+                    <option value="Masculin">Masculin</option>
+                    <option value="Féminin">Féminin</option>
+                </select>
+                <small class="error" id="err-genre"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="EtatCivil">État civil</label>
+                <select id="etatCivil">
+                    <option value="">-- Sélectionnez --</option>
+                    <option value="Célibataire">Célibataire</option>
+                    <option value="Marié(e)">Marié(e)</option>
+                    <option value="Divorcé(e)">Divorcé(e)</option>
+                    <option value="Veuf(ve)">Veuf(e)</option>
+                </select>
+                <small class="error" id="err-etatCivil"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="NationaliteActuelle">Nationalité actuelle *</label>
+                <select id="nationaliteActuelle">
+                    <option value="">-- Sélectionnez --</option>
+                    <option value="Congolaise">Congolaise</option>
+                    <option value="Angolaise">Angolaise</option>
+                    <option value="Gabonaise">Gabonaise</option>
+                    <option value="Tunisienne">Tunisienne</option>
+                    <option value="Autre">Autre</option>
+                </select>
+                <small class="error" id="err-nationaliteActuelle"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="DateDeNaissance">Date de naissance</label>
+                <input type="date" id="datenaissance">
+                <small class="error" id="err-dateNaissance"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="Lieu de naissance">Lieu de naissance</label>
+                <input type="text" id="lieuNaissance">
+                <small class="error" id="err-lieuNaissance"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="Photo">Photo (Max 20Mo)</label>
+                <input type="file" id="photo" accept="image/*">
+                <small class="error" id="err-photo"></small>
+            </div>
+
+            <!--Aperçu de la photo-->
+            <div class="preview">
+                <img id="previewImage" alt="Aperçu photo" style="display: none;">
+            </div>
+
+            <div class="form-group">
+                <label for="Type de pièce d'identité">Type de pièce d'identité *</label>
+                <select id="typePieceIdentite">
+                    <option value="">-- Sélectionnez --</option>
+                    <option value="Carte d'électeur">Carte d'électeur</option>
+                    <option value="Passeport">Passeport</option>
+                    <option value="Autre">Autre</option>
+                </select>
+                <small class="error" id="err-typePieceIdentite"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="Numéro pièce d'identité">Numéro pièce d'identité *</label>
+                <input type="text" id="numeroPieceIdentite">
+                <small class="error" id="err-numeroPieceIdentite"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="image Pièce d'identite">Télécharger la pièce d'identité (Max 20Mo)</label>
+                <input type="file" id="imagePieceIdentite" accept="image/*">
+                <small class="error" id="err-imagePieceIdentite"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="Adresse email">Adresse email *</label>
+                <input type="text" id="adresseEmail">
+                <small class="error" id="err-adresseEmail"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="Numéro téléphone">Numéro téléphone *</label>
+                <input type="text" id="numeroTelephone">
+                <small class="error" id="err-numeroTelephone"></small>
+            </div>
+
+             <div class="form-group">
+                <label for="Numéro téléphone 2ème numéro">Numéro téléphone 2ème numéro</label>
+                <input type="text" id="numeroTelephoneSecondaire">
+                <small class="error" id="err-numeroTelephoneSecondaire"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="Adresse physique">Adresse physique *</label>
+                <input type="text" id="adressePhysique">
+                <small class="error" id="err-adressePhysique"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="Province de résidence">Province de résidence *</label>
+                <input type="text" id="provinceResidence">
+                <small class="error" id="err-provinceResidence"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="Ville/Territoire">Ville/Territoire *</label>
+                <input type="text" id="villeTerritoire">
+                <small class="error" id="err-villeTerritoire"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="Mot de passe">Mot de passe *</label>
+                <input type="password" id="motDePasse">
+                <small class="error" id="err-motDePasse"></small>
+            </div>
+
+             <div class="form-group">
+                <label for="Projet">Projet *</label>
+                <input type="text" id="projet">
+                <small class="error" id="err-projet"></small>
+            </div>
+
+            <button type="submit" class="btn-primary">
+                Sauvegarder
+            </button>
+
+        </form>
+    </main>
+
+    <script src="inscription.js"></script>
+</body>
+</html>
